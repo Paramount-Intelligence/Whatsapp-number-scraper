@@ -1,0 +1,28 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Environment Variables & Secrets
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Data Directory (Ignore everything except .gitkeep)
+data/*
+!data/.gitkeep
+
+# Playwright & Testing Reports
+playwright-report/
+test-results/
+screenshots/
+*.log
+
+# IDE files
+.vscode/
+.idea/

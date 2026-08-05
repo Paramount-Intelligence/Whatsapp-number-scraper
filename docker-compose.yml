@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  whatsapp-collector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: whatsapp_number_collector
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      - HEADLESS=true
+      - WA_PROFILE_DIR=/data/whatsapp-profile
+      - CSV_PATH=/data/whatsapp_numbers.csv
+      - STATE_PATH=/data/state.json
+      - LOG_PATH=/data/app.log
+      - SCREENSHOT_DIR=/data/screenshots
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
